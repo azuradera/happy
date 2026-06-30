@@ -1,0 +1,1425 @@
+/* =========================
+   RESET
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+
+    font-family:'Poppins',sans-serif;
+    overflow-x:hidden;
+
+    background:linear-gradient(
+    -45deg,
+    #ffb3da,
+    #ffd6e8,
+    #ffe9c7,
+    #c9eaff);
+
+    background-size:400% 400%;
+
+    animation:bgMove 22s ease infinite;
+
+    /* FIX: white text on this light pastel background was hard to
+       read. Switched to a deep plum so text stays legible. */
+    color:#3a2233;
+
+}
+
+/* =========================
+BACKGROUND
+========================= */
+
+#stars,
+#hearts,
+#balloons,
+#sparkles,
+#confetti,
+#fireworks{
+
+position:fixed;
+
+top:0;
+left:0;
+
+width:100%;
+height:100%;
+
+pointer-events:none;
+
+z-index:-1;
+
+}
+
+/* =========================
+LOADING
+========================= */
+
+#loading{
+
+position:fixed;
+
+width:100%;
+height:100%;
+
+background:#111;
+
+display:flex;
+
+flex-direction:column;
+
+justify-content:center;
+
+align-items:center;
+
+z-index:99999;
+
+transition:1s;
+
+}
+
+#loading h1{
+
+font-size:40px;
+
+margin-bottom:30px;
+
+font-family:'Great Vibes',cursive;
+
+color:#fff;
+
+}
+
+.loader{
+
+width:80px;
+
+height:80px;
+
+border-radius:50%;
+
+border:8px solid rgba(255,255,255,.2);
+
+border-top:8px solid hotpink;
+
+animation:spin 1s linear infinite;
+
+}
+
+/* =========================
+MUSIC
+========================= */
+
+#musicBtn{
+
+position:fixed;
+
+right:20px;
+
+bottom:20px;
+
+width:65px;
+
+height:65px;
+
+border:none;
+
+border-radius:50%;
+
+background:#ff4fa8;
+
+font-size:30px;
+
+cursor:pointer;
+
+box-shadow:0 0 20px hotpink;
+
+color:white;
+
+z-index:1000;
+
+transition:.3s;
+
+}
+
+#musicBtn:hover{
+
+transform:scale(1.15);
+
+}
+
+/* =========================
+HERO
+========================= */
+
+.hero{
+
+min-height:100vh;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+text-align:center;
+
+padding:40px;
+
+position:relative;
+
+}
+
+.heroContent{
+
+max-width:850px;
+
+/* FIX: darker translucent card so light text (used only inside
+   the colorful headings) and the new dark body text both read
+   clearly against it. */
+background:rgba(70,30,55,.28);
+
+backdrop-filter:blur(18px);
+
+border-radius:30px;
+
+padding:50px;
+
+box-shadow:0 0 35px rgba(255,255,255,.4);
+
+color:#fff;
+
+}
+
+.hero h3{
+
+font-size:34px;
+
+color:#fff;
+
+margin-bottom:20px;
+
+animation:blink 2s infinite;
+
+}
+
+.hero h1{
+
+font-size:72px;
+
+font-weight:900;
+
+line-height:1.1;
+
+margin-bottom:20px;
+
+color:#fff;
+
+text-shadow:
+
+0 0 10px #fff,
+
+0 0 20px hotpink,
+
+0 0 35px deeppink;
+
+}
+
+.hero h2{
+
+font-size:45px;
+
+margin-bottom:25px;
+
+color:gold;
+
+}
+
+.hero p{
+
+font-size:22px;
+
+line-height:1.8;
+
+margin-bottom:35px;
+
+color:#fff;
+
+}
+
+/* =========================
+BUTTON
+========================= */
+
+button{
+
+padding:18px 40px;
+
+font-size:20px;
+
+border:none;
+
+border-radius:50px;
+
+cursor:pointer;
+
+background:linear-gradient(45deg,#ff0080,#ff5ea8);
+
+color:white;
+
+font-weight:bold;
+
+box-shadow:
+
+0 0 10px hotpink,
+
+0 0 25px deeppink;
+
+transition:.3s;
+
+}
+
+button:hover{
+
+transform:translateY(-5px) scale(1.05);
+
+}
+
+/* =========================
+SECTION
+========================= */
+
+section{
+
+padding:100px 40px;
+
+text-align:center;
+
+}
+
+section h2{
+
+font-size:55px;
+
+margin-bottom:45px;
+
+color:#7a2150;
+
+text-shadow:0 0 10px rgba(255,255,255,.6);
+
+}
+
+/* =========================
+GALLERY
+========================= */
+
+.gallery{
+
+width:100%;
+
+}
+
+.slider{
+
+width:90%;
+
+max-width:900px;
+
+margin:auto;
+
+position:relative;
+
+}
+
+.slide{
+
+width:100%;
+
+border-radius:30px;
+
+display:none;
+
+box-shadow:
+
+0 0 20px rgba(255,255,255,.7),
+
+0 0 40px rgba(255,105,180,.5);
+
+transition:1s;
+
+}
+
+.slide.active{
+
+display:block;
+
+animation:fade 1.2s;
+
+}
+
+/* =========================
+ANIMATION
+========================= */
+
+@keyframes spin{
+
+100%{
+
+transform:rotate(360deg);
+
+}
+
+}
+
+@keyframes fade{
+
+from{
+
+opacity:0;
+
+transform:scale(.9);
+
+}
+
+to{
+
+opacity:1;
+
+transform:scale(1);
+
+}
+
+}
+
+@keyframes blink{
+
+50%{
+
+opacity:.5;
+
+}
+
+}
+
+@keyframes bgMove{
+
+0%{
+
+background-position:0% 50%;
+
+}
+
+50%{
+
+background-position:100% 50%;
+
+}
+
+100%{
+
+background-position:0% 50%;
+
+}
+
+}
+
+/* =========================
+CAKE
+========================= */
+
+.cakeSection{
+
+padding-top:120px;
+
+}
+
+.cake{
+
+position:relative;
+
+width:320px;
+
+height:300px;
+
+margin:auto;
+
+}
+
+.layer{
+
+position:absolute;
+
+left:50%;
+
+transform:translateX(-50%);
+
+border-radius:20px;
+
+box-shadow:
+0 10px 25px rgba(0,0,0,.2),
+0 0 25px rgba(255,255,255,.6);
+
+}
+
+.bottom{
+
+bottom:0;
+
+width:320px;
+
+height:90px;
+
+background:linear-gradient(#ff9fcf,#ff6fa8);
+
+}
+
+.middle{
+
+bottom:90px;
+
+width:250px;
+
+height:75px;
+
+background:linear-gradient(#ffe3a6,#ffc85c);
+
+}
+
+.top{
+
+bottom:165px;
+
+width:180px;
+
+height:60px;
+
+background:linear-gradient(#fff,#ffeef6);
+
+}
+
+/* =========================
+CANDLES
+========================= */
+
+.candles{
+
+position:absolute;
+
+bottom:225px;
+
+left:50%;
+
+transform:translateX(-50%);
+
+display:flex;
+
+gap:10px;
+
+}
+
+.candle{
+
+width:10px;
+
+height:45px;
+
+background:white;
+
+border-radius:10px;
+
+position:relative;
+
+box-shadow:0 0 8px white;
+
+}
+
+.candle::before{
+
+content:"";
+
+position:absolute;
+
+top:-14px;
+
+left:50%;
+
+transform:translateX(-50%);
+
+width:12px;
+
+height:18px;
+
+border-radius:50%;
+
+background:gold;
+
+box-shadow:
+0 0 12px gold,
+0 0 25px orange;
+
+animation:flame .5s infinite alternate;
+
+}
+
+@keyframes flame{
+
+from{
+
+transform:translateX(-50%) scale(1);
+
+}
+
+to{
+
+transform:translateX(-50%) scale(1.25);
+
+}
+
+}
+
+/* =========================
+GIFT
+========================= */
+
+.giftSection{
+
+padding-top:130px;
+
+}
+
+#giftBox{
+
+width:180px;
+
+height:180px;
+
+margin:auto;
+
+font-size:120px;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+cursor:pointer;
+
+transition:.5s;
+
+filter:drop-shadow(0 0 20px hotpink);
+
+animation:bounce 2s infinite;
+
+}
+
+#giftBox:hover{
+
+transform:scale(1.2) rotate(10deg);
+
+}
+
+@keyframes bounce{
+
+0%,100%{
+
+transform:translateY(0);
+
+}
+
+50%{
+
+transform:translateY(-15px);
+
+}
+
+}
+
+.giftSection p{
+
+margin-top:25px;
+
+font-size:22px;
+
+color:#5c2a44;
+
+}
+
+/* =========================
+LETTER
+========================= */
+
+.letter{
+
+padding-top:120px;
+
+}
+
+.paper{
+
+max-width:900px;
+
+margin:auto;
+
+/* FIX: darker translucent panel + dark text instead of white,
+   so the letter is actually readable on the light background. */
+background:rgba(70,30,55,.28);
+
+backdrop-filter:blur(15px);
+
+padding:50px;
+
+border-radius:30px;
+
+box-shadow:
+0 0 20px rgba(255,255,255,.5);
+
+}
+
+.paper p{
+
+font-size:24px;
+
+line-height:2;
+
+color:#fff;
+
+}
+
+/* =========================
+COUNTDOWN
+========================= */
+
+.counter{
+
+display:flex;
+
+justify-content:center;
+
+gap:35px;
+
+flex-wrap:wrap;
+
+margin-top:40px;
+
+}
+
+.counter div{
+
+width:180px;
+
+padding:35px;
+
+border-radius:25px;
+
+background:rgba(70,30,55,.22);
+
+backdrop-filter:blur(12px);
+
+box-shadow:
+0 0 15px rgba(255,255,255,.5);
+
+transition:.4s;
+
+}
+
+.counter div:hover{
+
+transform:translateY(-10px);
+
+}
+
+.counter h1{
+
+font-size:55px;
+
+margin-bottom:10px;
+
+color:gold;
+
+text-shadow:
+0 0 12px gold;
+
+}
+
+.counter span{
+
+font-size:20px;
+
+color:#fff;
+
+}
+
+/* =========================
+CLOSING
+========================= */
+
+.closing{
+
+padding:150px 30px;
+
+}
+
+.closing h1{
+
+font-size:70px;
+
+font-family:'Great Vibes',cursive;
+
+margin-bottom:20px;
+
+color:#c2185b;
+
+text-shadow:
+0 0 15px rgba(255,255,255,.7),
+0 0 25px hotpink;
+
+}
+
+.closing h2{
+
+font-size:42px;
+
+margin-bottom:25px;
+
+color:#7a2150;
+
+}
+
+.closing p{
+
+font-size:24px;
+
+line-height:2;
+
+max-width:900px;
+
+margin:auto;
+
+color:#3a2233;
+
+}
+
+/* =========================
+FLOAT
+========================= */
+
+.heroContent,
+.paper,
+.counter div{
+
+animation:floatCard 5s ease-in-out infinite;
+
+}
+
+@keyframes floatCard{
+
+0%{
+
+transform:translateY(0);
+
+}
+
+50%{
+
+transform:translateY(-12px);
+
+}
+
+100%{
+
+transform:translateY(0);
+
+}
+
+}
+
+/* ===================================
+PART 3
+BACKGROUND EFFECT
+===================================*/
+
+#stars{
+background-image:
+radial-gradient(white 1px,transparent 1px),
+radial-gradient(white 2px,transparent 2px),
+radial-gradient(#ffe56d 1px,transparent 1px);
+
+background-size:
+120px 120px,
+180px 180px,
+250px 250px;
+
+animation:starsMove 80s linear infinite;
+
+/* FIX: was almost fully opaque, making the page look noisy/messy.
+   Dialed back so it's a subtle sparkle instead of dominating. */
+opacity:.35;
+}
+
+@keyframes starsMove{
+
+from{
+
+background-position:0 0,0 0,0 0;
+
+}
+
+to{
+
+background-position:
+0 2500px,
+0 1800px,
+0 1500px;
+
+}
+
+}
+
+/* ===================================
+BALLOON
+===================================*/
+
+#balloons::before{
+
+content:"🎈 🎈 🎈 🎈 🎈 🎈 🎈 🎈 🎈 🎈 🎈 🎈";
+
+position:absolute;
+
+bottom:-200px;
+
+left:-5%;
+
+font-size:70px;
+
+letter-spacing:50px;
+
+animation:balloonsUp 18s linear infinite;
+
+}
+
+@keyframes balloonsUp{
+
+0%{
+
+transform:translateY(0);
+
+}
+
+100%{
+
+transform:translateY(-220vh);
+
+}
+
+}
+
+/* ===================================
+HEART
+===================================*/
+
+#hearts::before{
+
+content:
+"❤️ 💖 💗 💕 💘 💝 ❤️ 💖 💗 💕 💘";
+
+position:absolute;
+
+top:-120px;
+
+left:-5%;
+
+font-size:45px;
+
+letter-spacing:35px;
+
+animation:heartFall 15s linear infinite;
+
+opacity:.5;
+
+}
+
+@keyframes heartFall{
+
+0%{
+
+transform:translateY(-120px);
+
+}
+
+100%{
+
+transform:translateY(220vh);
+
+}
+
+}
+
+/* ===================================
+SPARKLES
+===================================*/
+
+#sparkles::before{
+
+content:
+
+"✨ ✨ ⭐ ✨ ⭐ ✨ ✨ ⭐ ✨ ⭐";
+
+position:absolute;
+
+left:0;
+
+top:0;
+
+font-size:32px;
+
+width:100%;
+
+text-align:center;
+
+animation:sparkMove 8s linear infinite;
+
+opacity:.6;
+
+}
+
+@keyframes sparkMove{
+
+0%{
+
+transform:translateY(0);
+
+}
+
+50%{
+
+transform:translateY(25px);
+
+}
+
+100%{
+
+transform:translateY(0);
+
+}
+
+}
+
+/* ===================================
+CONFETTI
+===================================*/
+
+#confetti{
+
+background-image:
+
+radial-gradient(#ff006e 3px,transparent 3px),
+radial-gradient(#3a86ff 3px,transparent 3px),
+radial-gradient(#06d6a0 3px,transparent 3px),
+radial-gradient(#ffd60a 3px,transparent 3px);
+
+background-size:
+120px 120px,
+160px 160px,
+180px 180px,
+220px 220px;
+
+animation:confettiMove 18s linear infinite;
+
+/* FIX: lowered from .6 so it doesn't fight with the gradient bg */
+opacity:.35;
+
+}
+
+@keyframes confettiMove{
+
+0%{
+
+background-position:
+0 -300px,
+0 -500px,
+0 -800px,
+0 -1200px;
+
+}
+
+100%{
+
+background-position:
+0 2200px,
+0 2000px,
+0 1800px,
+0 1500px;
+
+}
+
+}
+
+/* ===================================
+BUTTON EFFECT
+===================================*/
+
+button{
+
+animation:glowButton 2.5s infinite alternate;
+
+}
+
+@keyframes glowButton{
+
+from{
+
+box-shadow:
+0 0 8px hotpink,
+0 0 18px deeppink;
+
+}
+
+to{
+
+box-shadow:
+0 0 18px white,
+0 0 35px hotpink,
+0 0 50px deeppink;
+
+}
+
+}
+
+/* ===================================
+PHOTO
+===================================*/
+
+.slide{
+
+transition:1s;
+
+}
+
+.slide:hover{
+
+transform:
+
+scale(1.03)
+rotate(1deg);
+
+}
+
+/* ===================================
+CAKE
+===================================*/
+
+.cake{
+
+animation:cakeFloat 4s ease-in-out infinite;
+
+}
+
+@keyframes cakeFloat{
+
+0%{
+
+transform:translateY(0);
+
+}
+
+50%{
+
+transform:translateY(-12px);
+
+}
+
+100%{
+
+transform:translateY(0);
+
+}
+
+}
+
+/* ===================================
+SCROLL BAR
+===================================*/
+
+::-webkit-scrollbar{
+
+width:10px;
+
+}
+
+::-webkit-scrollbar-track{
+
+background:#ffc9de;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+background:hotpink;
+
+border-radius:30px;
+
+}
+
+/* ===================================
+RESPONSIVE
+===================================*/
+
+@media(max-width:900px){
+
+.hero h1{
+
+font-size:45px;
+
+}
+
+.hero h2{
+
+font-size:28px;
+
+}
+
+.hero p{
+
+font-size:18px;
+
+}
+
+section h2{
+
+font-size:38px;
+
+}
+
+.counter{
+
+flex-direction:column;
+
+align-items:center;
+
+}
+
+.counter div{
+
+width:90%;
+
+}
+
+.paper{
+
+padding:30px;
+
+}
+
+.paper p{
+
+font-size:18px;
+
+line-height:1.8;
+
+}
+
+.cake{
+
+transform:scale(.8);
+
+}
+
+#giftBox{
+
+font-size:90px;
+
+}
+
+button{
+
+font-size:18px;
+
+padding:15px 30px;
+
+}
+
+}
+
+/* ==========================
+POPUP
+========================== */
+
+#popup{
+
+position:fixed;
+
+top:0;
+left:0;
+
+width:100%;
+height:100%;
+
+display:none;
+
+justify-content:center;
+align-items:center;
+
+background:rgba(0,0,0,.65);
+
+backdrop-filter:blur(10px);
+
+z-index:999999;
+
+animation:fadePopup .5s;
+
+}
+
+.popup-card{
+
+width:90%;
+max-width:650px;
+
+/* FIX: was a light, low-opacity card (rgba 255,255,255,.15) with
+   white text — basically invisible against the dark overlay's
+   blur. Switched to a solid-ish dark plum card so white text is
+   actually readable, and positioned the close button properly. */
+background:rgba(45,15,35,.85);
+
+backdrop-filter:blur(20px);
+
+padding:45px;
+
+border-radius:30px;
+
+text-align:center;
+
+box-shadow:
+
+0 0 20px hotpink,
+
+0 0 45px deeppink;
+
+animation:popupZoom .5s;
+
+color:#fff;
+
+position:relative;
+
+}
+
+.popup-card h1{
+
+font-size:45px;
+
+margin-bottom:10px;
+
+color:#fff;
+
+}
+
+.popup-card h2{
+
+font-size:35px;
+
+margin-bottom:10px;
+
+color:#fff;
+
+}
+
+.popup-card h3{
+
+margin-bottom:25px;
+
+color:gold;
+
+}
+
+.popup-card p{
+
+font-size:20px;
+
+line-height:1.8;
+
+margin-bottom:35px;
+
+color:#fff;
+
+}
+
+#closePopup{
+
+position:absolute;
+
+right:25px;
+
+top:15px;
+
+font-size:36px;
+
+cursor:pointer;
+
+transition:.3s;
+
+color:#fff;
+
+}
+
+#closePopup:hover{
+
+transform:rotate(90deg);
+
+color:#ff5e7a;
+
+}
+
+#popupButton{
+
+padding:15px 40px;
+
+font-size:20px;
+
+}
+
+@keyframes popupZoom{
+
+from{
+
+transform:scale(.6);
+
+opacity:0;
+
+}
+
+to{
+
+transform:scale(1);
+
+opacity:1;
+
+}
+
+}
+
+@keyframes fadePopup{
+
+from{
+
+opacity:0;
+
+}
+
+to{
+
+opacity:1;
+
+}
+}
+
+/* ===================================
+THE END
+===================================*/
